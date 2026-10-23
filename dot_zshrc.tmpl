@@ -71,10 +71,7 @@ fi
 
 {{- if eq .profile "personal"}}
 #### BEGIN PERSONAL PROFILE ####
-export AMP_API_KEY={{ onepasswordRead "op://Private/csgruxcj2qnkmjmtnb2le77tjy/credential" }}
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
-export UPCLOUD_TOKEN={{ onepasswordRead "op://Private/a4ea64hf7r54abcgwlvz5sbwg4/credential" }}
-export ICLOUD_APP_PASSWORD={{ onepasswordRead "op://Private/hm746xqwnqdzgunk26ng5t56l4/password" }}
 {{- if eq .chezmoi.osRelease.id "arch"}}
 export PATH="$HOME/.local/share/JetBrains/Toolbox/scripts:$PATH"
 alias Syu="sudo pacman -Syu"
@@ -95,8 +92,6 @@ fi
 if command -v sg &> /dev/null && [[ -r /Users/trly/.sourcegraph/sg.zsh_autocomplete ]]; then
   PROG=sg source /Users/trly/.sourcegraph/sg.zsh_autocomplete
 fi
-export AMP_API_KEY={{ onepasswordRead "op://Employee/27oqwt6fw6eey24xtzsstkb7by/credential" }}
-export GH_TOKEN={{ onepasswordRead "op://Employee/tic2vdlxonqobta22kzv6c4f24/credential" }}
 export PATH="$HOME/Library/Application Support/JetBrains/Toolbox/scripts/:$PATH"
 export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 #### END WORK PROFILE ####
