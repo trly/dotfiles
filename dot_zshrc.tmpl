@@ -46,13 +46,6 @@ if command -v ngrok &> /dev/null; then
   eval "$(ngrok completion)"
 fi
 
-if command -v nvim &> /dev/null; then
-  export EDITOR="nvim"
-  export VISUAL="nvim"
-  alias vi=nvim
-  alias vim=nvim
-fi
-
 if command -v atuin &> /dev/null; then
   eval "$(atuin init zsh)"
 fi
@@ -85,13 +78,10 @@ alias Syu="sudo pacman -Syu"
 [[ -r /opt/homebrew/share/google-cloud-sdk/path.zsh.inc ]] && source /opt/homebrew/share/google-cloud-sdk/path.zsh.inc
 [[ -r /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc ]] && source /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc
 
-if command -v zellij &> /dev/null; then
-  alias sg-dev="zellij --new-session-with-layout ~/.config/zellij/layouts/sourcegraph.kdl -s sg-dev"
-fi
-
 if command -v sg &> /dev/null && [[ -r /Users/trly/.sourcegraph/sg.zsh_autocomplete ]]; then
   PROG=sg source /Users/trly/.sourcegraph/sg.zsh_autocomplete
 fi
+
 export PATH="$HOME/Library/Application Support/JetBrains/Toolbox/scripts/:$PATH"
 export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 #### END WORK PROFILE ####
