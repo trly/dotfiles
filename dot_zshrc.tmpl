@@ -42,6 +42,17 @@ unset _completion_paths _cp
 
 antidote load
 
+# deja: loaded here instead of via antidote so a stale cached init.zsh (its
+# DEJA_BIN points at a versioned Cellar path removed by brew upgrade) is regenerated.
+if (( $+commands[deja] )); then
+  _deja_init="$HOME/.local/share/deja/init.zsh"
+  _deja_bin=$(grep -m1 '^typeset -g DEJA_BIN=' "$_deja_init" 2>/dev/null)
+  _deja_bin=${${_deja_bin#*=\"}%\"}
+  [[ -x "$_deja_bin" ]] || deja init zsh >/dev/null 2>&1
+  if [[ -r "$_deja_init" ]]; then source "$_deja_init"; else eval "$(deja init zsh)"; fi
+  unset _deja_init _deja_bin
+fi
+
 if command -v ngrok &> /dev/null; then
   eval "$(ngrok completion)"
 fi
